@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coin Toss Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Coin Toss Simulator</h1>
+      <p class="subtitle">Simulate fair or biased coin tosses.</p>
+
+      <label class="form-group" for="tossCount"
+        >Number of tosses
+        <input
+          id="tossCount"
+          type="number"
+          min="10"
+          max="1000000"
+          step="10"
+          value="1000"
+        />
+      </label>
+
+      <label class="form-group" for="headProbability"
+        >Probability of Heads
+        <span id="biasLabel">0.50</span>
+        <input
+          id="headProbability"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.5"
+        />
+      </label>
+
+      <div class="controls">
+        <button id="runButton">Run Simulation</button>
+        <button id="resetButton" type="button">Reset</button>
+      </div>
+
+      <section id="resultCard">
+        <p><strong>Heads:</strong> <span id="headsCount">0</span></p>
+        <p><strong>Tails:</strong> <span id="tailsCount">0</span></p>
+        <p>
+          <strong>Empirical P(Heads):</strong>
+          <span id="empiricalProbability">0.0000</span>
+        </p>
+        <p>
+          <strong>Expected P(Heads):</strong>
+          <span id="expectedProbability">0.5000</span>
+        </p>
+        <p>
+          <strong>Difference:</strong> <span id="differenceValue">0.0000</span>
+        </p>
+        <p id="lawMessage">Adjust inputs and press Run Simulation.</p>
+      </section>
+
+      <div id="history" class="history"></div>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
+</html>
